@@ -1,79 +1,27 @@
-```html
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Imba‑Calculator by Барсик 🐾</title>
-    <!-- Стили: сдержанный, но эффектный дизайн (не‑неоновый) -->
-    <style>
-        :root {
-            /* Цветовая палитра (сдержанная, но мощная) */
-            --bg-main:      #f7fafc;   /* фон страницы */
-            --bg-panel:     #ffffff;   /* панель калькулятора */
-            --bg-btn:       #e2e8f0;   /* цифры, скобки, запятая */
-            --bg-op:        #4a90e2;   /* операции + - * / = */
-            --bg-func:      #7b8d93;   /* функции (√, %, π, e, ±) */
-            --bg-special:   #c0392b;   /* C, ←, CE */
-            --clr-text:     #2c3e50;
-            --clr-btn:      #2c3e50;
-            --clr-op:       #ffffff;
-            --clr-func:     #ffffff;
-            --clr-special:  #ffffff;
-            --radius:       8px;
-            --shadow:       0 4px 12px rgba(0,0,0,0.08);
-        }
-
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: var(--bg-main);
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            color: var(--clr-text);
-        }
-
-        .calculator {
-            background: var(--bg-panel);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            width: 360px;
-            max-width: 95%;
-            padding: 20px;
-        }
-
-        .display {
-            background: #f0f4f8;
-            border-radius: var(--radius);
-            padding: 12px 16px;
-            font-size: 1.8rem;
-            text-align: right;
-            overflow-x: auto;
-            white-space: nowrap;
-            min-height: 48px;
-            color: var(--clr-text);
-        }
-
-        .buttons {
-            margin-top: 20px;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-        }
-
-        button {
-            background: var(--bg-btn);
-            border: none;
-            border-radius: var(--radius);
-            font-size: 1rem;
-            padding: 14px;
-            cursor: pointer;
-            transition: background .2s;
-            color: var(--clr-btn);
-        }
-        button:hover { background: #cbd5e1; }
-
-        /* Специальные классы */
-        .op      { background: var(--bg-op); color: var(--clr-op);
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f1f3f5"><title>Calculus — научный калькулятор</title><style>
+:root{color-scheme:light;--bg:#f1f3f5;--panel:#fff;--soft:#f7f8fa;--key:#eef0f3;--hover:#e1e5e9;--ink:#202733;--muted:#89919d;--line:#e7e9ed;--accent:#4263a5;--accentbg:#e9eef8;--danger:#a94c4c;--shadow:0 20px 60px #26324716}[data-theme=dark]{color-scheme:dark;--bg:#171a20;--panel:#222730;--soft:#292f39;--key:#343b47;--hover:#414a58;--ink:#edf0f4;--muted:#9ba5b3;--line:#39414d;--accent:#a5b9df;--accentbg:#303c52;--danger:#e19b9b;--shadow:0 20px 60px #0005}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}button{font:inherit;color:inherit;border:0;cursor:pointer;transition:.15s}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.app{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:18px}.calc,.side{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.calc{padding:24px}.top,.brand,.actions,.toolbar,.memory,.sidehead{display:flex;align-items:center}.top,.sidehead{justify-content:space-between}.top{margin-bottom:20px}.brand{gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--accentbg);color:var(--accent);display:grid;place-items:center;font-size:23px;font-weight:700}.brand strong{display:block;font-size:17px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.actions{gap:8px}.icon,.mode{background:var(--soft);border:1px solid var(--line);border-radius:10px;color:var(--muted)}.icon{width:40px;height:40px;font-size:17px}.display{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:17px 20px;margin-bottom:14px;min-height:125px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.expression{color:var(--muted);text-align:right;overflow:auto;white-space:nowrap;font-size:14px;min-height:20px}.result{font-size:clamp(30px,5vw,43px);font-weight:550;letter-spacing:-1.5px;text-align:right;overflow:auto;white-space:nowrap;font-variant-numeric:tabular-nums}.foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.copy{background:transparent;color:var(--muted);font-size:11px}.toolbar{gap:7px;flex-wrap:wrap;margin-bottom:13px}.mode{font-size:12px;padding:7px 11px}.mode.active{background:var(--accentbg);color:var(--accent);border-color:transparent}.memory{margin-left:auto;gap:5px}.memory button{background:transparent;color:var(--muted);font-size:11px;padding:7px 4px}.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.key{min-height:54px;border-radius:12px;background:var(--key);font-weight:550}.key:hover{background:var(--hover)}.fn{font-size:12px;color:var(--muted)}.op{background:var(--accentbg);color:var(--accent);font-size:19px}.danger{color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--panel))}.equals{background:var(--accent);color:white;font-size:21px}.zero{grid-column:span 2}.side{padding:20px;min-height:340px}.sidehead{margin-bottom:15px}.side h2{font-size:14px;margin:0}.clear{background:transparent;color:var(--muted);font-size:12px}.history{display:flex;flex-direction:column;gap:7px}.entry{width:100%;text-align:right;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 12px}.entry:hover{border-color:var(--accent)}.entry small{display:block;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.entry strong{display:block;font-size:16px;margin-top:3px}.empty{text-align:center;color:var(--muted);font-size:13px;padding:30px 5px}.note{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.8}.note b{color:var(--ink);font-weight:550}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none}.toast.show{opacity:1}@media(max-width:780px){body{padding:12px}.app{grid-template-columns:1fr}.side{min-height:0}.history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.calc{padding:16px}.key{min-height:48px}}@media(max-width:420px){body{padding:7px}.calc{padding:12px}.keys{gap:6px}.key{min-height:45px;font-size:13px}.fn{font-size:10px}.display{padding:13px}}
+</style></head><body><main class="app"><section class="calc" aria-label="Научный калькулятор"><header class="top"><div class="brand"><div class="logo">∑</div><div><strong>Calculus</strong><small>Научный калькулятор</small></div></div><div class="actions"><button class="icon" id="theme" title="Тема" aria-label="Сменить тему">☾</button><button class="icon" id="copy" title="Копировать" aria-label="Скопировать результат">▢</button></div></header>
+<div class="display" aria-live="polite"><div class="expression" id="expression">Готов к вычислениям</div><div class="result" id="result">0</div><div class="foot"><span id="status">DEG · память пуста</span><button class="copy" id="copyText">Копировать ↗</button></div></div>
+<div class="toolbar"><button class="mode active" id="deg">DEG</button><button class="mode" id="rad">RAD</button><div class="memory"><button data-action="mc">MC</button><button data-action="mr">MR</button><button data-action="mplus">M+</button><button data-action="mminus">M−</button><button data-action="ms">MS</button></div></div>
+<div class="keys" id="keys">
+<button class="key fn" data-insert="sin(">sin</button><button class="key fn" data-insert="cos(">cos</button><button class="key fn" data-insert="tan(">tan</button><button class="key fn" data-insert="asin(">sin⁻¹</button><button class="key fn" data-insert="acos(">cos⁻¹</button><button class="key fn" data-insert="atan(">tan⁻¹</button>
+<button class="key fn" data-insert="sinh(">sinh</button><button class="key fn" data-insert="cosh(">cosh</button><button class="key fn" data-insert="tanh(">tanh</button><button class="key fn" data-insert="ln(">ln</button><button class="key fn" data-insert="log(">log</button><button class="key fn" data-insert="sqrt(">√</button>
+<button class="key fn" data-insert="^2">x²</button><button class="key fn" data-insert="^">xʸ</button><button class="key fn" data-insert="^(1/3)">∛x</button><button class="key fn" data-insert="!">x!</button><button class="key fn" data-insert="abs(">|x|</button><button class="key fn" data-insert="10^(">10ˣ</button>
+<button class="key fn" data-insert="(">(</button><button class="key fn" data-insert=")">)</button><button class="key fn" data-insert="pi">π</button><button class="key fn" data-insert="e">e</button><button class="key fn" data-insert="Ans">Ans</button><button class="key fn" data-insert="%">%</button>
+<button class="key danger" data-action="clear">AC</button><button class="key danger" data-action="back">⌫</button><button class="key fn" data-action="sign">±</button><button class="key op" data-insert="÷">÷</button><button class="key op" data-insert="×">×</button><button class="key op" data-insert="−">−</button>
+<button class="key" data-insert="7">7</button><button class="key" data-insert="8">8</button><button class="key" data-insert="9">9</button><button class="key fn" data-insert="1/">1/x</button><button class="key fn" data-insert="^2">x²</button><button class="key op" data-insert="+">+</button>
+<button class="key" data-insert="4">4</button><button class="key" data-insert="5">5</button><button class="key" data-insert="6">6</button><button class="key fn" data-insert="sqrt(">√x</button><button class="key fn" data-insert="log(">log</button><button class="key op" data-insert=" mod ">mod</button>
+<button class="key" data-insert="1">1</button><button class="key" data-insert="2">2</button><button class="key" data-insert="3">3</button><button class="key fn" data-insert="exp(">eˣ</button><button class="key fn" data-insert="floor(">⌊x⌋</button><button class="key fn" data-insert="ceil(">⌈x⌉</button>
+<button class="key zero" data-insert="0">0</button><button class="key" data-insert=".">.</button><button class="key fn" data-action="random">Rand</button><button class="key equals" data-action="equals">=</button>
+</div></section><aside class="side"><div class="sidehead"><h2>История вычислений</h2><button class="clear" id="clearHistory">Очистить</button></div><div class="history" id="history"><div class="empty">Здесь появятся ваши вычисления</div></div><div class="note"><b>Горячие клавиши</b><br>Enter — вычислить · Esc — очистить<br>Backspace — удалить символ<br>^ — степень · ! — факториал<br><br><b>Безопасный вычислитель</b><br>Собственный математический парсер. eval() не используется.</div></aside></main><div class="toast" id="toast"></div>
+<script>
+(()=>{const $=s=>document.querySelector(s),out=$('#result'),line=$('#expression');let expr='',ans=0,mem=0,angle='DEG',done=false,hist=[];const fmt=n=>{if(!Number.isFinite(n))throw Error('Результат вне диапазона');if(Math.abs(n)<1e-14)n=0;return Number(n.toPrecision(12)).toString()};
+function tokens(s){s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi');let re=/\s*([0-9]+(?:\.[0-9]*)?|\.[0-9]+|sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|sqrt|abs|ln|log|exp|floor|ceil|pi|Ans|e|mod|[()+\-*/^%!])/gy,a=[],i=0;while(i<s.length){re.lastIndex=i;let m=re.exec(s);if(!m)throw Error('Проверьте выражение');a.push(m[1]);i=re.lastIndex}return a}
+function parse(s){let t=tokens(s),p=0,peek=()=>t[p],take=()=>t[p++],functions=['sin','cos','tan','asin','acos','atan','sinh','cosh','tanh','sqrt','abs','ln','log','exp','floor','ceil'];function fact(n){if(n<0||n>170||!Number.isInteger(n))throw Error('Факториал: целое число от 0 до 170');let r=1;for(let i=2;i<=n;i++)r*=i;return r}function fn(f,x){let k=angle==='DEG'?Math.PI/180:1;switch(f){case'sin':return Math.sin(x*k);case'cos':return Math.cos(x*k);case'tan':if(Math.abs(Math.cos(x*k))<1e-14)throw Error('Тангенс не определён');return Math.tan(x*k);case'asin':case'acos':case'atan':return Math[f](x)/k;case'sinh':return Math.sinh(x);case'cosh':return Math.cosh(x);case'tanh':return Math.tanh(x);case'sqrt':if(x<0)throw Error('Корень из отрицательного числа');return Math.sqrt(x);case'abs':return Math.abs(x);case'ln':if(x<=0)throw Error('Логарифм только для x > 0');return Math.log(x);case'log':if(x<=0)throw Error('Логарифм только для x > 0');return Math.log10(x);case'exp':return Math.exp(x);case'floor':return Math.floor(x);case'ceil':return Math.ceil(x)}}
+function atom(){let x=take();if(x===undefined)throw Error('Неполное выражение');if(x==='+'||x==='-'){let v=atom();return x==='-'?-v:v}if(x==='('){let v=add();if(take()!==')')throw Error('Не закрыта скобка');return v}if(x==='pi')return Math.PI;if(x==='e')return Math.E;if(x==='Ans')return ans;if(!isNaN(Number(x))&&x!=='')return Number(x);if(functions.includes(x)){let v;if(peek()==='('){take();v=add();if(take()!==')')throw Error('Не закрыта скобка')}else v=atom();return fn(x,v)}throw Error('Неизвестный символ: '+x)}
+function power(){let v=atom();while(peek()==='!'){take();v=fact(v)}if(peek()==='^'){take();v=Math.pow(v,unary())}return v}function unary(){if(peek()==='+'||peek()==='-'){let o=take();return o==='-'?-unary():unary()}return power()}function mul(){let v=unary();while(['*','/','mod'].includes(peek())){let o=take(),r=unary();if((o==='/'||o==='mod')&&r===0)throw Error('Деление на ноль');v=o==='*'?v*r:o==='/'?v/r:v%r}return v}function add(){let v=mul();while(peek()==='+'||peek()==='-'){let o=take(),r=mul();v=o==='+'?v+r:v-r}return v}let v=add();if(p<t.length)throw Error('Лишний символ: '+peek());if(!Number.isFinite(v))throw Error('Результат вне диапазона');return v}
+function preview(){try{return fmt(parse(expr))}catch{return '…'}}function render(){line.textContent=expr||'Готов к вычислениям';out.textContent=expr?preview():fmt(ans);$('#status').textContent=angle+' · '+(mem?'память: '+fmt(mem):'память пуста')}function insert(s){if(done&&!/[+−×÷*/^%!)]/.test(s))expr='';done=false;expr+=s;render()}function toast(s){let el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2000)}function escape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function draw(){ $('#history').innerHTML=hist.length?hist.map((h,i)=>'<button class="entry" data-h="'+i+'"><small>'+escape(h.e)+'</small><strong>'+escape(h.r)+'</strong></button>').join(''):'<div class="empty">Здесь появятся ваши вычисления</div>'}function calculate(){if(!expr)return;try{let v=parse(expr),s=fmt(v);hist.unshift({e:expr,r:s});hist=hist.slice(0,30);localStorage.setItem('calc-history',JSON.stringify(hist));ans=v;line.textContent=expr+' =';expr=s;done=true;draw();render()}catch(e){out.textContent=e.message;toast(e.message)}}
+function clear(){expr='';done=false;render()}function back(){expr=expr.slice(0,-1);done=false;render()}$('#keys').onclick=e=>{let b=e.target.closest('button');if(!b)return;let a=b.dataset.action;if(!a){insert(b.dataset.insert);return}if(a==='clear')clear();if(a==='back')back();if(a==='equals')calculate();if(a==='sign')insert(expr?'−('+expr+')':'−');if(a==='random')insert(String(Math.random()))};
+document.querySelectorAll('[data-action^=m]').forEach(b=>b.onclick=()=>{let a=b.dataset.action,v=Number(preview())||0;if(a==='mc')mem=0;if(a==='mr')insert(fmt(mem));if(a==='ms')mem=v;if(a==='mplus')mem+=v;if(a==='mminus')mem-=v;render()});
+function setAngle(v){angle=v;$('#deg').classList.toggle('active',v==='DEG');$('#rad').classList.toggle('active',v==='RAD');render()}$('#deg').onclick=()=>setAngle('DEG');$('#rad').onclick=()=>setAngle('RAD');$('#theme').onclick=()=>{let d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';$('#theme').textContent=d?'☀':'☾';localStorage.setItem('calc-theme',d?'dark':'light')};async function copy(){try{await navigator.clipboard.writeText(out.textContent);toast('Скопировано')}catch{toast('Буфер обмена недоступен')}}$('#copy').onclick=copy;$('#copyText').onclick=copy;$('#clearHistory').onclick=()=>{hist=[];localStorage.removeItem('calc-history');draw()};$('#history').onclick=e=>{let b=e.target.closest('[data-h]');if(b){expr=hist[+b.dataset.h].e;done=false;render()}};document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(/^[0-9.]$/.test(e.key)){insert(e.key);return}let m={'+':'+','-':'−','*':'×','/':'÷','^':'^','%':'%','!':'!','(':'(',')':')','Enter':'=','=':'=','Backspace':'back','Escape':'clear'}[e.key];if(!m)return;e.preventDefault();if(m==='=')calculate();else if(m==='back')back();else if(m==='clear')clear();else insert(m)});try{hist=JSON.parse(localStorage.getItem('calc-history')||'[]')}catch{hist=[]}if(localStorage.getItem('calc-theme')==='dark'){$('#theme').click()}draw();render()})();
+</script></body></html>
