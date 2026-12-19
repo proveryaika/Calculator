@@ -3,75 +3,77 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Лютый калькулятор от Барсика 🐾</title>
+    <title>Imba‑Calculator by Барсик 🐾</title>
+    <!-- Стили: сдержанный, но эффектный дизайн (не‑неоновый) -->
     <style>
-        /* ---------- Общие стили ---------- */
+        :root {
+            /* Цветовая палитра (сдержанная, но мощная) */
+            --bg-main:      #f7fafc;   /* фон страницы */
+            --bg-panel:     #ffffff;   /* панель калькулятора */
+            --bg-btn:       #e2e8f0;   /* цифры, скобки, запятая */
+            --bg-op:        #4a90e2;   /* операции + - * / = */
+            --bg-func:      #7b8d93;   /* функции (√, %, π, e, ±) */
+            --bg-special:   #c0392b;   /* C, ←, CE */
+            --clr-text:     #2c3e50;
+            --clr-btn:      #2c3e50;
+            --clr-op:       #ffffff;
+            --clr-func:     #ffffff;
+            --clr-special:  #ffffff;
+            --radius:       8px;
+            --shadow:       0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; }
         body {
             margin: 0;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+            background: var(--bg-main);
             font-family: 'Segoe UI', Tahoma, sans-serif;
-            color: #fff;
+            color: var(--clr-text);
         }
 
-        .calc {
-            background: #2c2c3e;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,.6);
-            width: 340px;
+        .calculator {
+            background: var(--bg-panel);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 360px;
+            max-width: 95%;
             padding: 20px;
         }
 
         .display {
-            background: #1a1a2a;
-            border-radius: 8px;
-            padding: 12px;
-            font-size: 2rem;
+            background: #f0f4f8;
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            font-size: 1.8rem;
             text-align: right;
             overflow-x: auto;
-            word-wrap: nowrap;
-            color: #00ffcc;
+            white-space: nowrap;
             min-height: 48px;
+            color: var(--clr-text);
         }
 
         .buttons {
             margin-top: 20px;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
+            gap: 10px;
         }
 
         button {
-            background: #3b3b55;
+            background: var(--bg-btn);
             border: none;
-            border-radius: 8px;
-            font-size: 1.2rem;
-            color: #e0e0ff;
+            border-radius: var(--radius);
+            font-size: 1rem;
             padding: 14px;
             cursor: pointer;
-            transition: background .2s, transform .1s;
+            transition: background .2s;
+            color: var(--clr-btn);
         }
+        button:hover { background: #cbd5e1; }
 
-        button:hover {
-            background: #4c4c71;
-        }
-
-        button:active {
-            transform: translateY(2px);
-        }
-
-        .op { background: #ff6f61; color: #fff; }
-        .op:hover { background: #ff8a80; }
-
-        .func { background: #6a5acd; color: #fff; }
-        .func:hover { background: #7b68ee; }
-
-        .wide { grid-column: span 2; }
-
-        /* ---------- Адаптивность ---------- */
-        @media (max-width: 380px) {
-            .calc { width: 95%; }
-            .display { font-size: 1.6rem; }
+        /* Специальные классы */
+        .op      { background: var(--bg-op); color: var(--clr-op);
